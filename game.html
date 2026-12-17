@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فخ العباقرة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#123c69;color:#fff;font:700 20px/1.6 system-ui,sans-serif;text-align:center;padding:16px}
+main{max-width:440px;margin:auto}
+h1{color:#ffd23f;margin:8px 0}
+#bar{height:10px;background:#ffd23f;border-radius:9px}
+#card{background:#fff;color:#14213d;border-radius:22px;padding:18px;margin-top:14px;border-bottom:8px solid #ffd23f}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{padding:18px 8px;border:0;border-radius:14px;background:#e9ecf5;color:#14213d;font:inherit;cursor:pointer}
+#msg{min-height:40px;font-size:22px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🧠 فخ العباقرة</h1>
+  <div id="info">تطوير: البراء ابراهيم حسن</div>
+  <div id="card">
+    <p id="q">٨ مراحل كلها خدع. ركز يا زول!</p>
+    <div id="opts"></div>
+  </div>
+  <p id="msg"></p>
+  <div id="bar"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let level,lives,score,timer,locked;
+
+function btn(text,fn,style){
+  const b=document.createElement('button');
+  b.textContent=text; b.style.cssText=style||'';
+  b.onclick=()=>{if(!locked)fn(b)};
+  $('opts').appendChild(b);
+}
+const check=ok=>()=>done(ok);
+
+const L=[
+ ['اضغط الزر <u>الأحمر</u>',()=>{
+   btn('أحمر',check(false),'background:#2563eb;color:#fff');
+   btn('أزرق',check(true),'background:#dc2626;color:#fff');
+ }],
+ ['اضغط أكبر <u>رقم</u>',()=>{
+   btn('3',check(false),'font-size:56px');
+   btn('9',check(true),'font-size:14px');
+   btn('5',check(false),'font-size:34px');
+   btn('1',check(false),'font-size:44px');
+ }],
+ ['ما تضغط أي شي!',()=>{
+   btn('اضغطني 🥺',check(false));
+   btn('دا الزر الصاح ✅',check(false));
+ }],
+ ['٥ + ٥ × ٠ = ؟',()=>{
+   ['0','10','5','55'].forEach(n=>btn(n,check(n=='5')));
+ }],
+ ['اضغط على كلمة <span id="w">غبي</span>',()=>{
+   $('w').onclick=()=>{if(!locked)done(true)};
+   btn('غبي',check(false));
+   btn('كلمة',check(false));
+ }],
+ ['اضغط الزر ٥ مرات بالضبط، وبعدها "خلصت"',()=>{
+   let n=0;
+   btn('اضغط',()=>n++);
+   btn('خلصت',()=>done(n==5));
+ }],
+ ['لقّى القرد المختلف',()=>{
+   const x=Math.random()*12|0;
+   for(let i=0;i<12;i++) btn(i==x?'🙈':'🙉',check(i==x));
+ }],
+ ['اضغط الزر الأخير',()=>{
+   btn('الأخير',check(false));
+   btn('أنا الأخير',check(false));
+   btn('صدقني أنا',check(false));
+   btn('الأول',check(true));
+ }]
+];
+
+function show(){
+  if(lives==0||level==L.length) return end();
+  locked=false;
+  $('msg').textContent='';
+  $('info').textContent=`مرحلة ${level+1} | ${'❤️'.repeat(lives)}`;
+  $('q').innerHTML=L[level][0];
+  $('opts').innerHTML='';
+  L[level][1]();
+  let t=level==2?40:100;
+  const max=t;
+  timer=setInterval(()=>{
+    $('bar').style.width=(--t/max*100)+'%';
+    if(t<=0) done(level==2);
+  },100);
+}
+
+function done(ok){
+  locked=true;
+  clearInterval(timer);
+  if(ok) score++; else {lives--; navigator.vibrate&&navigator.vibrate(200)}
+  const a=ok?['يا سلام عليك 👏','طلعت مفتح!']:['أكلت المقلب 😂','يا حليلك!'];
+  $('msg').textContent=a[Math.random()*2|0];
+  level++;
+  setTimeout(show,1200);
+}
+
+function end(){
+  const r=score==8?'عبقري رسمي 🏆':score>=5?'ما بطال، لكن ركز 😅':'دكتوراة في الغباء 🎓';
+  $('info').textContent='انتهت اللعبة';
+  $('q').textContent=`جبت ${score} من 8: ${r}`;
+  $('opts').innerHTML='';
+  $('msg').textContent='';
+  btn('العب تاني 🔁',start);
+  btn('تحدى أصحابك 💬',()=>location.href='https://wa.me/?text='+encodeURIComponent(`جبت ${score} من 8 في فخ العباقرة 😂 جرب: ${location.href}`));
+  locked=false;
+}
+
+function start(){level=0;lives=3;score=0;show()}
+btn('ابدأ 🚀',start);
+</script>
+</body>
+  </html>
+<a class="btn" href="game.html">🧠 العب فخ العباقرة</a>
+<h3 style="margin:0">👨‍💻 البراء ابراهيم حسن<br>مطور البرنامج</h3>
+<div id="info"></div>
+<p id="joke" style="color:#ffd23f"></p>
+const jokes=[
+ 'يا زول دا سؤال شافع الروضة بيحلو 😂',
+ 'مخك دا شغال بي الكهربا؟ شكلها قاطعة!',
+ 'ما تزعل، حتى الغنماية بتغلط',
+ 'أمشي اشرب شاي وتعال، لسه نايم إنت',
+ 'لو الغباء بقروش كان بقيت ملياردير 💰'
+];
+const oldDone=done;
+let laugh;
+done=ok=>{
+  oldDone(ok);
+  if(laugh) laugh.pause();
+  $('joke').textContent=ok?'':jokes[Math.random()*jokes.length|0];
+  if(!ok){
+    laugh=new Audio('laugh'+(1+(Math.random()*3|0))+'.mp3');
+    laugh.play().catch(()=>{});
+  }
+};
+  
