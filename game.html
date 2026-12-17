@@ -120,27 +120,4 @@ function start(){level=0;lives=3;score=0;show()}
 btn('ابدأ 🚀',start);
 </script>
 </body>
-  </html>
-<a class="btn" href="game.html">🧠 العب فخ العباقرة</a>
-<h3 style="margin:0">👨‍💻 البراء ابراهيم حسن<br>مطور البرنامج</h3>
-<div id="info"></div>
-<p id="joke" style="color:#ffd23f"></p>
-const jokes=[
- 'يا زول دا سؤال شافع الروضة بيحلو 😂',
- 'مخك دا شغال بي الكهربا؟ شكلها قاطعة!',
- 'ما تزعل، حتى الغنماية بتغلط',
- 'أمشي اشرب شاي وتعال، لسه نايم إنت',
- 'لو الغباء بقروش كان بقيت ملياردير 💰'
-];
-const oldDone=done;
-let laugh;
-done=ok=>{
-  oldDone(ok);
-  if(laugh) laugh.pause();
-  $('joke').textContent=ok?'':jokes[Math.random()*jokes.length|0];
-  if(!ok){
-    laugh=new Audio('laugh'+(1+(Math.random()*3|0))+'.mp3');
-    laugh.play().catch(()=>{});
-  }
-};
-  
+</html>
